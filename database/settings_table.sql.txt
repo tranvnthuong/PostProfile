@@ -1,0 +1,74 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Máy chủ: 127.0.0.1
+-- Thời gian đã tạo: Th6 30, 2026 lúc 01:39 PM
+-- Phiên bản máy phục vụ: 10.4.32-MariaDB
+-- Phiên bản PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Cơ sở dữ liệu: `post_profile`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Cấu trúc bảng cho bảng `settings`
+--
+
+CREATE TABLE `settings` (
+  `key` varchar(255) NOT NULL,
+  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `settings`
+--
+
+INSERT INTO `settings` (`key`, `value`) VALUES
+('affiliate_delay_loop', '\"60-180\"'),
+('affiliate_delay_start', '\"3-10\"'),
+('contact_email', '\"tvtdemo035@gmail.com\"'),
+('contact_facebook', '\"https:\\/\\/facebook.com\\/thuongwbw\"'),
+('contact_messenger', '\"https:\\/\\/m.me\\/thuongwbw\"'),
+('contact_section_text', '\"Liên hệ\"'),
+('contact_zalo', '\"http:\\/\\/zalo.me\\/0967697280\"'),
+('cover_image', '\"covers\\/9fad6d0f7e4873e4ff90d92696ad3ca42433d4260089890c489144bfa23c97be.png\"'),
+('logo_text', '\"ThuongIT\"'),
+('posts_section_text', '\"Sản phẩm CNTT\"'),
+('profile_avatar', '\"avatars\\/0208870517490181f6c91723f92df518b24ae8fe7a531708eb177a2701df1965.png\"'),
+('profile_bio', '\"Chuyên về phát triển website và phần mềm desktop. Triển khai ứng dụng, bảo trì máy chủ và quản lý cơ sở dữ liệu\"'),
+('profile_name', '\"Trần Văn Thượng\"'),
+('profile_skills', '[{\"name\":\"PHP\",\"level\":\"75\"},{\"name\":\"Laravel\",\"level\":\"55\"},{\"name\":\"MySQL\",\"level\":\"85\"},{\"name\":\"HTML & CSS\",\"level\":\"98\"},{\"name\":\"JavaScript\",\"level\":\"93\"},{\"name\":\"Bootstrap 5\",\"level\":\"90\"},{\"name\":\".NET\",\"level\":\"55\"},{\"name\":\"Winforms\",\"level\":\"80\"},{\"name\":\"SQL Server\",\"level\":\"80\"}]'),
+('profile_title', '\"Lập trình viên\"'),
+('show_skill_mode', '\"progress\"'),
+('show_skill_percent', '1'),
+('site_name', '\"Thượng Dev Blogger\"'),
+('skills_section_text', '\"Kỹ năng\"'),
+('unique_visitors', '177');
+
+--
+-- Chỉ mục cho các bảng đã đổ
+--
+
+--
+-- Chỉ mục cho bảng `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`key`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
